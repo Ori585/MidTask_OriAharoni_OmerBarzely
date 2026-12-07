@@ -1,0 +1,1262 @@
+/**
+ * Cellcom Academy - "Responding to a Frustrated Customer" (Group 9)
+ * External Stylesheet (css/styles.css)
+ * Standards: WCAG 2.1 AA/AAA Contrast, RTL Responsive Layout, CSS Custom Properties
+ */
+
+:root {
+  /* Cellcom Brand Palette (WCAG 2.1 AA/AAA Verified Contrast) */
+  --cellcom-purple: #5b146b;
+  --cellcom-purple-bright: #7c2ae8;
+  --cellcom-purple-dark: #3f0d4b;
+  --cellcom-purple-light: #f5ebf7;
+  --cellcom-cyan: #0077a8;
+  --cellcom-cyan-bright: #00a8e8;
+  --focus-ring-color: #ff9800;
+
+  /* Accessible Outline Button Tokens (WCAG AAA >= 7.5:1) */
+  --btn-secondary-border: #334155;
+  --btn-secondary-text: #1e293b;
+  --btn-info-dark: #075985;
+
+  /* Neutral & Surface Colors */
+  --surface-bg: #f8f9fc;
+  --surface-card: #ffffff;
+  --surface-muted: #f1f4f9;
+  --text-primary: #1a1d24;
+  --text-secondary: #4a5568;
+  --border-subtle: #dce3ee;
+
+  /* Semantic Status Colors (High Contrast Verified for WCAG 2.1 AA & AAA >= 7.5:1) */
+  --status-danger-bg: #fef2f2;
+  --status-danger-border: #b91c1c;
+  --status-danger-text: #7f1d1d;
+
+  --status-warning-bg: #fffbeb;
+  --status-warning-border: #b45309;
+  --status-warning-text: #78350f;
+
+  --status-info-bg: #eff6ff;
+  --status-info-border: #1d4ed8;
+  --status-info-text: #1e3a8a;
+
+  --status-success-bg: #f0fdf4;
+  --status-success-border: #15803d;
+  --status-success-text: #14532d;
+
+  /* Typography & Spacing */
+  --font-main: 'Heebo', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Rubik', 'Heebo', sans-serif;
+  --radius-lg: 1rem;
+  --radius-md: 0.75rem;
+  --transition-fast: 0.2s ease-in-out;
+  --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   1. Base & Accessibility Utilities
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  font-size: 100%;
+  transition: font-size 0.15s ease;
+}
+
+/* Persistent Accessible Text-Size Modes (WCAG 1.4.4 Resize Text up to 200%) */
+html.text-scale-125 {
+  font-size: 125%;
+}
+
+html.text-scale-150 {
+  font-size: 150%;
+}
+
+html.text-scale-175 {
+  font-size: 175%;
+}
+
+html.text-scale-200 {
+  font-size: 200%;
+}
+
+.section-spacious {
+  padding-block: 4.5rem;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  line-height: 1.3;
+}
+
+.fw-extrabold {
+  font-weight: 800;
+}
+
+/* Skip to Main Content Link (WCAG 2.4.1) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  right: 1rem;
+  z-index: 2000;
+  background-color: var(--cellcom-purple-dark);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  outline: 3px solid var(--focus-ring-color);
+}
+
+/* Universal Keyboard Focus Indicator (WCAG 2.4.7) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--focus-ring-color) !important;
+  outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   2. Header, Cellcom Logo & Navigation
+   ========================================================================== */
+
+.cellcom-logo-img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.bg-cellcom {
+  background: linear-gradient(135deg, var(--cellcom-purple-dark) 0%, var(--cellcom-purple) 100%);
+}
+
+.text-cellcom-purple {
+  color: var(--cellcom-purple) !important;
+}
+
+.bg-cellcom-purple {
+  background-color: var(--cellcom-purple) !important;
+  color: #ffffff !important;
+}
+
+.bg-purple-subtle {
+  background-color: var(--cellcom-purple-light);
+}
+
+.text-purple-emphasis {
+  color: var(--cellcom-purple-dark) !important;
+}
+
+/* Ensure .text-white-50 on dark/purple backgrounds always exceeds WCAG AA 4.5:1 (8.6:1) */
+.text-white-50 {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.navbar-light .navbar-nav .nav-link {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.93rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.55rem;
+  transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.navbar-light .navbar-nav .nav-link:hover {
+  background-color: rgba(245, 235, 247, 0.55);
+  color: var(--cellcom-purple);
+}
+
+.navbar-light .navbar-nav .nav-link.active {
+  background-color: var(--cellcom-purple-light);
+  color: var(--cellcom-purple);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px rgba(91, 20, 107, 0.18);
+}
+
+/* Brand & High-Contrast Outline Buttons */
+.btn-cellcom-primary {
+  background-color: var(--cellcom-purple);
+  border-color: var(--cellcom-purple);
+  color: #ffffff;
+  font-weight: 700;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-cellcom-primary:hover,
+.btn-cellcom-primary:focus {
+  background-color: var(--cellcom-purple-dark);
+  border-color: var(--cellcom-purple-dark);
+  color: #ffffff;
+}
+
+.btn-outline-cellcom {
+  border: 2px solid var(--cellcom-purple);
+  color: var(--cellcom-purple);
+  font-weight: 700;
+  background-color: transparent;
+}
+
+.btn-outline-cellcom:hover {
+  background-color: var(--cellcom-purple);
+  color: #ffffff;
+}
+
+.btn-outline-purple,
+.btn-outline-secondary,
+.btn-outline-info,
+.btn-outline-success,
+.play-single-turn-btn {
+  background-color: var(--surface-card);
+  font-weight: 600;
+  border-width: 1.5px;
+}
+
+.btn-outline-purple,
+.btn-outline-purple:focus:not(:hover):not(.active) {
+  border-color: var(--cellcom-purple);
+  color: var(--cellcom-purple-dark);
+  background-color: var(--surface-card);
+}
+
+.btn-outline-purple:hover,
+.btn-outline-purple.active {
+  background-color: var(--cellcom-purple);
+  border-color: var(--cellcom-purple);
+  color: #ffffff;
+}
+
+.btn-outline-secondary,
+.btn-outline-secondary:focus:not(:hover):not(.active) {
+  border-color: var(--btn-secondary-border);
+  color: var(--btn-secondary-text);
+  background-color: var(--surface-card);
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary.active {
+  background-color: var(--btn-secondary-border);
+  border-color: var(--btn-secondary-border);
+  color: #ffffff;
+}
+
+.btn-outline-info,
+.btn-outline-info:focus:not(:hover):not(.active) {
+  border-color: var(--btn-info-dark);
+  color: var(--btn-info-dark);
+  background-color: var(--surface-card);
+}
+
+.btn-outline-info:hover,
+.btn-outline-info.active {
+  background-color: var(--btn-info-dark);
+  border-color: var(--btn-info-dark);
+  color: #ffffff;
+}
+
+.btn-outline-success,
+.btn-outline-success:focus:not(:hover):not(.active) {
+  border-color: var(--status-success-border);
+  color: var(--status-success-text);
+  background-color: var(--surface-card);
+}
+
+.btn-outline-success:hover,
+.btn-outline-success.active {
+  background-color: var(--status-success-border);
+  border-color: var(--status-success-border);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   3. Hero Section
+   ========================================================================== */
+
+.hero-section {
+  background: linear-gradient(180deg, #f8f4fb 0%, #f8f9fc 100%);
+}
+
+/* ==========================================================================
+   4. Segment 1: 3-Step Model Cards
+   ========================================================================== */
+
+.section-header {
+  max-width: 720px;
+}
+
+.pillar-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pillar-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(91, 20, 107, 0.08);
+}
+
+.hero-illustration-img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.pillar-img-thumb {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.pillar-step-number {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--cellcom-purple);
+  line-height: 1;
+}
+
+.pillar-example-box {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.pillar-good-quote {
+  color: var(--status-success-text);
+  background-color: var(--status-success-bg);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border-right: 3px solid var(--status-success-border);
+}
+
+/* ==========================================================================
+   5. Segment 2: Flip Cards & Comparison Table
+   ========================================================================== */
+
+.comparison-table {
+  border-style: hidden;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 0.9rem 1rem;
+}
+
+.table-responsive {
+  overflow-y: hidden;
+}
+
+.flip-card-container {
+  perspective: 1000px;
+  height: 100%;
+}
+
+.flip-card-trigger {
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+}
+
+.flip-card-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 255px;
+  transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card-trigger.is-flipped .flip-card-inner {
+  transform: rotateY(-180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  gap: 1rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.flip-card-back {
+  transform: rotateY(-180deg);
+  border-color: var(--status-success-border);
+  background-color: #fcfffd;
+}
+
+.bad-quote-box {
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger-text);
+  border-right: 4px solid var(--status-danger-border);
+  font-size: 0.88rem;
+}
+
+.good-quote-box {
+  background-color: var(--status-success-bg);
+  color: var(--status-success-text);
+  border-right: 4px solid var(--status-success-border);
+  font-size: 0.86rem;
+}
+
+/* ==========================================================================
+   6. Segment 3: Recorded Call Analyzer
+   ========================================================================== */
+
+.transcript-box {
+  max-width: 920px;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.speaker-avatar {
+  min-width: 3.4rem;
+  height: 2.4rem;
+  border-radius: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.customer-avatar-neutral {
+  background-color: #e0f2fe;
+  color: #075985;
+  border: 1px solid #7dd3fc;
+}
+
+.rep-avatar {
+  background-color: var(--cellcom-purple);
+  color: #ffffff;
+}
+
+.timeline-bubble {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.rep-bubble {
+  background-color: #fdfaff;
+  border-color: #d8b4e2;
+}
+
+.timeline-item.active-reading .timeline-bubble {
+  box-shadow: 0 0 0 3px var(--cellcom-cyan-bright);
+}
+
+.transcript-segment {
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.35rem;
+  transition: opacity var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.seg-listen {
+  background-color: #f3e8ff;
+  color: #4c1d95;
+}
+
+.seg-question {
+  background-color: #e0f2fe;
+  color: #0c4a6e;
+}
+
+.seg-summary {
+  background-color: #dcfce7;
+  color: #14532d;
+}
+
+.seg-tag {
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.transcript-segment.dimmed {
+  opacity: 0.25;
+  background-color: transparent;
+}
+
+.transcript-segment.highlighted-focus {
+  box-shadow: 0 0 0 2px currentColor;
+}
+
+/* ==========================================================================
+   7. Interactive Live Chat Simulator & Frustration Meter
+   ========================================================================== */
+
+.simulator-bg {
+  background: linear-gradient(180deg, #f3ecf7 0%, #f8f9fc 100%);
+}
+
+.case-tab-btn {
+  color: var(--text-primary);
+  background-color: transparent;
+  border: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.case-tab-btn.active {
+  background-color: var(--cellcom-purple);
+  color: #ffffff;
+}
+
+.thermometer-panel {
+  background-color: var(--surface-card);
+  border: 2px solid var(--border-subtle);
+}
+
+.diagnostic-hero-card {
+  transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+  border: 1.5px solid var(--border-subtle);
+}
+
+.diagnostic-hero-card.state-foggy {
+  background: linear-gradient(135deg, #fff5f5 0%, #f8fafc 100%);
+  border-color: #fca5a5;
+  color: #7f1d1d;
+}
+
+.diagnostic-hero-card.state-clearing {
+  background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+  border-color: #93c5fd;
+  color: var(--status-info-text);
+}
+
+.diagnostic-hero-card.state-sharp {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  border-color: #86efac;
+  color: var(--status-success-text);
+}
+
+.radial-gauge-wrapper {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Interactive 3-Step Clarification Stepper */
+.diag-step-item {
+  border: 1px solid var(--border-subtle);
+  transition: all var(--transition-fast);
+}
+
+.diag-step-item.pending-step {
+  background-color: var(--surface-muted);
+  color: var(--text-secondary);
+  opacity: 0.75;
+}
+
+.diag-step-item.pending-step .diag-step-badge {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.diag-step-item.active-step {
+  background-color: var(--cellcom-purple-light);
+  border-color: var(--cellcom-purple);
+  color: var(--cellcom-purple-dark);
+  box-shadow: 0 2px 8px rgba(91, 20, 107, 0.1);
+}
+
+.diag-step-item.active-step .diag-step-badge {
+  background-color: var(--cellcom-purple);
+  color: #ffffff;
+}
+
+.diag-step-item.completed-step {
+  background-color: var(--status-success-bg);
+  border-color: #86efac;
+  color: var(--status-success-text);
+}
+
+.diag-step-item.completed-step .diag-step-badge {
+  background-color: var(--status-success-border);
+  color: #ffffff;
+}
+
+.crm-clue-chip {
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.5rem;
+  background-color: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.crm-clue-chip.clue-verified {
+  background-color: #faf5ff;
+  border-color: #d8b4fe;
+}
+
+/* Chat Window Console */
+.chat-avatar-circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.22);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-messages-feed {
+  background-color: var(--surface-bg);
+  min-height: 260px;
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.chat-bubble-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 86%;
+}
+
+.chat-bubble-row.bubble-customer {
+  align-self: flex-start;
+}
+
+.chat-bubble-row.bubble-rep {
+  align-self: flex-end;
+}
+
+.chat-bubble {
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  font-size: 0.92rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.bubble-customer .chat-bubble {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-top-right-radius: 0.25rem;
+  color: var(--text-primary);
+}
+
+.bubble-rep .chat-bubble {
+  background-color: var(--cellcom-purple);
+  color: #ffffff;
+  border-top-left-radius: 0.25rem;
+}
+
+.bubble-rep.bubble-suboptimal .chat-bubble {
+  background-color: #991b1b;
+}
+
+.chat-meta {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.2rem;
+  padding: 0 0.25rem;
+}
+
+/* Pre-Scripted Reply Buttons inside Composer */
+.sim-option-btn {
+  text-align: right;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-subtle);
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.sim-option-btn:hover:not(:disabled) {
+  border-color: var(--cellcom-purple);
+  background-color: var(--cellcom-purple-light);
+}
+
+.sim-option-btn.selected-optimal {
+  border-color: var(--status-success-border);
+  background-color: var(--status-success-bg);
+  color: var(--status-success-text);
+  font-weight: 600;
+}
+
+.sim-option-btn.selected-suboptimal {
+  border-color: var(--status-danger-border);
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger-text);
+}
+
+.sim-feedback-box.feedback-success {
+  background-color: var(--status-success-bg);
+  border: 2px solid var(--status-success-border);
+  color: var(--status-success-text);
+}
+
+.sim-feedback-box.feedback-warning {
+  background-color: var(--status-warning-bg);
+  border: 2px solid var(--status-warning-border);
+  color: var(--status-warning-text);
+}
+
+.sim-feedback-box.feedback-danger {
+  background-color: var(--status-danger-bg);
+  border: 2px solid var(--status-danger-border);
+  color: var(--status-danger-text);
+}
+
+/* ==========================================================================
+   8. Assessment Form & 5 Feedback States
+   ========================================================================== */
+
+.assessment-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.question-block {
+  background-color: var(--surface-bg);
+  border: 2px solid var(--border-subtle);
+  transition: border-color var(--transition-fast);
+}
+
+.scenario-quote-box {
+  background-color: var(--surface-card);
+  border-right: 4px solid var(--cellcom-purple);
+  border-top: 1px solid var(--border-subtle);
+  border-left: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.custom-option-check {
+  position: relative;
+  padding-right: 1rem !important;
+  padding-left: 1rem !important;
+  background-color: var(--surface-card);
+  border: 2px solid var(--border-subtle);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-option-check:hover {
+  border-color: var(--cellcom-purple);
+  background-color: #fcf9fe;
+}
+
+.custom-option-check .form-check-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.custom-option-check .form-check-label {
+  display: block;
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.custom-option-check.is-selected,
+.custom-option-check:has(.form-check-input:checked) {
+  background-color: var(--cellcom-purple-light);
+  border-color: var(--cellcom-purple);
+  box-shadow: 0 2px 8px rgba(91, 20, 107, 0.14);
+}
+
+.custom-option-check.is-selected .form-check-label,
+.custom-option-check .form-check-input:checked+.form-check-label {
+  color: var(--cellcom-purple-dark);
+  font-weight: 700;
+}
+
+.custom-option-check:focus-visible,
+.custom-option-check:has(.form-check-input:focus-visible) {
+  outline: 3px solid var(--focus-ring-color) !important;
+  outline-offset: 2px !important;
+}
+
+/* Live Semantic Detector Pills */
+.live-anchor-pill {
+  background-color: var(--surface-card);
+  border: 1.5px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.live-anchor-pill.anchor-detected {
+  background-color: var(--status-success-bg);
+  border-color: var(--status-success-border);
+  color: var(--status-success-text);
+  font-weight: 700;
+}
+
+/* Custom Styled Select Dropdown Component */
+.custom-select-wrapper {
+  position: relative;
+}
+
+.visually-hidden-select {
+  display: none !important;
+}
+
+.custom-select-trigger {
+  background-color: var(--surface-card);
+  border: 2px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.96rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-select-trigger:hover {
+  border-color: var(--cellcom-purple);
+  background-color: #fcf9fe;
+}
+
+.custom-select-trigger[aria-expanded="true"] {
+  border-color: var(--cellcom-purple);
+  box-shadow: 0 4px 14px rgba(91, 20, 107, 0.14);
+}
+
+.custom-select-trigger.has-value {
+  background-color: var(--cellcom-purple-light);
+  border-color: var(--cellcom-purple);
+  color: var(--cellcom-purple-dark);
+  font-weight: 700;
+}
+
+.custom-select-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--cellcom-purple-light);
+  color: var(--cellcom-purple);
+  font-size: 1rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.custom-select-trigger[aria-expanded="true"] .custom-select-icon {
+  transform: rotate(180deg);
+  background-color: var(--cellcom-purple);
+  color: #ffffff;
+}
+
+.custom-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 1050;
+  background-color: var(--surface-card);
+  border: 2px solid var(--cellcom-purple);
+  box-shadow: 0 12px 28px rgba(31, 17, 38, 0.18);
+}
+
+.custom-select-option {
+  font-size: 0.93rem;
+  color: var(--text-primary);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.custom-select-option:hover {
+  background-color: #faf5fc;
+  border-color: rgba(91, 20, 107, 0.25);
+}
+
+.custom-select-option:focus {
+  outline: none;
+}
+
+.custom-select-option:focus-visible {
+  outline: 3px solid #ff9800 !important;
+  outline-offset: -2px !important;
+}
+
+.custom-select-option[aria-selected="true"] {
+  background-color: var(--cellcom-purple-light);
+  border-color: var(--cellcom-purple);
+  color: var(--cellcom-purple-dark);
+  font-weight: 700;
+}
+
+.question-feedback {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+}
+
+.state-missing {
+  background-color: var(--status-warning-bg);
+  border: 2px solid var(--status-warning-border);
+  color: var(--status-warning-text);
+}
+
+.question-block.block-missing {
+  border-color: var(--status-warning-border);
+}
+
+.state-instruction-error {
+  background-color: #fdf2f8;
+  border: 2px solid #db2777;
+  color: #831843;
+}
+
+.question-block.block-instruction-error {
+  border-color: #db2777;
+}
+
+.state-correct {
+  background-color: var(--status-success-bg);
+  border: 2px solid var(--status-success-border);
+  color: var(--status-success-text);
+}
+
+.question-block.block-correct {
+  border-color: var(--status-success-border);
+}
+
+.state-partial {
+  background-color: var(--status-info-bg);
+  border: 2px solid var(--status-info-border);
+  color: var(--status-info-text);
+}
+
+.question-block.block-partial {
+  border-color: var(--status-info-border);
+}
+
+.state-incorrect {
+  background-color: var(--status-danger-bg);
+  border: 2px solid var(--status-danger-border);
+  color: var(--status-danger-text);
+}
+
+.question-block.block-incorrect {
+  border-color: var(--status-danger-border);
+}
+
+/* ==========================================================================
+   9. Footer & Reduced Motion
+   ========================================================================== */
+
+.site-footer {
+  background-color: #1f1126;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .flip-card-inner,
+  .pillar-card {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .chat-messages-feed {
+    min-height: 170px;
+    max-height: 230px;
+  }
+
+  .sim-option-btn {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+
+  .flip-card-container,
+  .flip-card-inner {
+    min-height: 250px;
+  }
+
+  .display-5 {
+    font-size: 1.8rem;
+  }
+}
+
+/* ==========================================================================
+   10. Utility Toolbar (Text Size + Glossary) & Interactive Glossary Drawer
+   ========================================================================== */
+
+.unit-utility-toolbar {
+  flex-shrink: 0;
+}
+
+.glossary-nav-btn {
+  border-width: 1.5px;
+  font-size: 0.85rem;
+  padding: 0.32rem 0.65rem;
+  white-space: nowrap;
+}
+
+.text-size-controls .text-size-btn {
+  min-width: 2rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.3rem 0.45rem;
+  background-color: var(--surface-card);
+  border-color: var(--btn-secondary-border);
+  color: var(--btn-secondary-text);
+}
+
+.text-size-controls .text-size-btn:hover:not(:disabled):not(.active) {
+  background-color: var(--cellcom-purple-light);
+  border-color: var(--cellcom-purple);
+  color: var(--cellcom-purple-dark);
+}
+
+.text-size-controls .text-size-btn:focus:not(:hover):not(.active):not(:disabled) {
+  background-color: var(--surface-card);
+  border-color: var(--btn-secondary-border);
+  color: var(--btn-secondary-text);
+}
+
+.text-size-controls .text-size-btn.active {
+  background-color: var(--cellcom-purple);
+  border-color: var(--cellcom-purple);
+  color: #ffffff;
+}
+
+.text-size-controls .text-size-btn:disabled {
+  opacity: 1 !important;
+  background-color: #e2e8f0;
+  border-color: #64748b;
+  color: #334155;
+  cursor: not-allowed;
+}
+
+/* Inline Clickable Glossary Terms (WCAG AA/AAA Contrast + Keyboard Accessible) */
+.glossary-term-btn {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: var(--cellcom-purple);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  border-radius: 0.2rem;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.glossary-term-btn:hover {
+  background-color: var(--cellcom-purple-light);
+  color: var(--cellcom-purple-dark);
+  text-decoration-style: solid;
+}
+
+.glossary-term-btn.glossary-term-heading {
+  color: inherit;
+}
+
+.glossary-term-btn.glossary-term-heading:hover {
+  color: var(--cellcom-purple);
+}
+
+/* Glossary Offcanvas Drawer */
+.glossary-offcanvas {
+  width: min(440px, 94vw) !important;
+  background-color: var(--surface-bg);
+}
+
+.glossary-card {
+  background-color: var(--surface-card);
+  border: 2px solid var(--border-subtle);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.glossary-card.is-highlighted {
+  border-color: var(--cellcom-purple);
+  background-color: #fcf7fe;
+  box-shadow: 0 0 0 3px rgba(91, 20, 107, 0.2);
+}
+
+.glossary-example-box {
+  background-color: var(--surface-muted);
+  border-right: 3.5px solid var(--cellcom-purple);
+  color: var(--text-primary);
+}
+
+.glossary-example-box.glossary-example-danger {
+  background-color: var(--status-danger-bg);
+  border-right-color: var(--status-danger-border);
+  color: var(--status-danger-text);
+}
+
+.glossary-example-box.glossary-example-success {
+  background-color: var(--status-success-bg);
+  border-right-color: var(--status-success-border);
+  color: var(--status-success-text);
+}
+
+/* Responsive Safeguards for Enlarged Text Modes up to 200% (WCAG 1.4.4) */
+.badge,
+.btn,
+.case-tab-btn,
+.live-anchor-pill {
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.unit-utility-toolbar .btn {
+  white-space: nowrap;
+}
+
+.site-header .navbar>.container {
+  flex-wrap: wrap;
+  row-gap: 0.45rem;
+}
+
+.site-header .navbar-nav .nav-link {
+  white-space: nowrap;
+}
+
+/* Keep sticky header compact & non-intrusive at 125%-200% zoom so content stays visible */
+html.text-scale-125 .site-header .navbar-nav .nav-link,
+html.text-scale-150 .site-header .navbar-nav .nav-link,
+html.text-scale-175 .site-header .navbar-nav .nav-link,
+html.text-scale-200 .site-header .navbar-nav .nav-link {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.6rem;
+}
+
+html.text-scale-150 .site-header .navbar,
+html.text-scale-175 .site-header .navbar,
+html.text-scale-200 .site-header .navbar {
+  font-size: 16px;
+}
+
+html.text-scale-150 .site-header .glossary-nav-btn,
+html.text-scale-175 .site-header .glossary-nav-btn,
+html.text-scale-200 .site-header .glossary-nav-btn,
+html.text-scale-150 .site-header .text-size-btn,
+html.text-scale-175 .site-header .text-size-btn,
+html.text-scale-200 .site-header .text-size-btn {
+  font-size: 14px;
+  padding: 0.25rem 0.5rem;
+}
+
+html.text-scale-150 .site-header .navbar-nav .nav-link,
+html.text-scale-175 .site-header .navbar-nav .nav-link,
+html.text-scale-200 .site-header .navbar-nav .nav-link {
+  font-size: 15px;
+  padding: 0.3rem 0.55rem;
+}
+
+/* Stack multi-column grids cleanly into single full-width columns at 150%-200% so zero text clips or overflows */
+html.text-scale-150 .row>[class*="col-md-"],
+html.text-scale-150 .row>[class*="col-lg-"],
+html.text-scale-175 .row>[class*="col-md-"],
+html.text-scale-175 .row>[class*="col-lg-"],
+html.text-scale-200 .row>[class*="col-md-"],
+html.text-scale-200 .row>[class*="col-lg-"] {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+html.text-scale-150 .diagnostic-stepper,
+html.text-scale-150 .crm-notepad,
+html.text-scale-175 .diagnostic-stepper,
+html.text-scale-175 .crm-notepad,
+html.text-scale-200 .diagnostic-stepper,
+html.text-scale-200 .crm-notepad {
+  display: none !important;
+}
+
+html.text-scale-150,
+html.text-scale-175,
+html.text-scale-200 {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 1199.98px) {
+
+  html.text-scale-125 .simulator-meter-col,
+  html.text-scale-125 .simulator-chat-col {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  html.text-scale-125 .diagnostic-stepper,
+  html.text-scale-125 .crm-notepad {
+    display: none !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+
+  .section-spacious {
+    padding-block: 3rem;
+  }
+
+  .cellcom-logo-img {
+    height: 30px;
+  }
+
+  .glossary-nav-btn {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .text-size-controls .text-size-btn {
+    min-width: 1.75rem;
+    font-size: 0.76rem;
+    padding: 0.25rem 0.35rem;
+  }
+}

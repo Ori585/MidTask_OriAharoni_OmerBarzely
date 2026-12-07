@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>סלקום אקדמיה | משיבים ללקוח מתוסכל - יחידת למידה לנציגים חדשים</title>
+  <link rel="icon" type="image/png" href="assets/cellcom-logo.png">
+  <meta name="description"
+    content="יחידת למידה אינטראקטיבית קצרה לנציגי שירות בסלקום: הכרה בקושי, התייחסות לעובדות וצעד המשך ברור.">
+  <meta name="keywords" content="סלקום, שירות לקוחות, משיבים ללקוח מתוסכל, הכרה בקושי, צעד המשך ברור, תכנות 3, קבוצה 9">
+  <meta name="author" content="Group 9">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="סלקום אקדמיה | משיבים ללקוח מתוסכל">
+  <meta property="og:description"
+    content="תרגול אינטראקטיבי קצר לנציגי סלקום: מורידים את מפלס התסכול ב-3 צעדים פשוטים.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+
+  <!-- Google Fonts: Heebo & Rubik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5.3 RTL CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+    integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb" crossorigin="anonymous">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- WCAG 2.1 AA Skip to Main Content Link -->
+  <a class="skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+  <!-- Header & Accessible Main Navigation -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-2" aria-label="ניווט ראשי ביחידת הלמידה">
+      <div class="container">
+        <!-- Cellcom Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="#intro-section"
+          aria-label="חזרה לתחילת יחידת הלמידה">
+          <img src="assets/cellcom-logo.png" alt="לוגו סלקום" class="cellcom-logo-img" width="110" height="38">
+        </a>
+
+        <!-- Utility Controls: Concept Glossary & Persistent Text-Size Toolbar (100% to 200%) -->
+        <div class="unit-utility-toolbar d-flex align-items-center gap-2 ms-auto me-2 me-lg-0 order-lg-last">
+          <button type="button" id="open-glossary-btn"
+            class="btn btn-sm btn-outline-cellcom d-inline-flex align-items-center gap-1 glossary-nav-btn"
+            data-bs-toggle="offcanvas" data-bs-target="#glossaryOffcanvas" aria-controls="glossaryOffcanvas"
+            aria-label="פתח מילון מושגים קצר">
+            <span aria-hidden="true">📖</span>
+            <span>מושגים</span>
+          </button>
+
+          <div class="btn-group btn-group-sm text-size-controls" role="group" aria-label="הגדלה והקטנה של גודל הטקסט עד 200 אחוז">
+            <button type="button" id="font-decrease-btn" class="btn btn-outline-secondary text-size-btn"
+              aria-label="הקטנת גודל הטקסט" title="הקטנת טקסט">א-</button>
+            <button type="button" id="font-reset-btn" class="btn btn-outline-secondary text-size-btn active"
+              aria-label="החזרת גודל הטקסט לגודל רגיל 100 אחוז" aria-pressed="true" title="איפוס לגודל רגיל (100%)">100%</button>
+            <button type="button" id="font-increase-btn" class="btn btn-outline-secondary text-size-btn"
+              aria-label="הגדלת גודל הטקסט עד 200 אחוז" title="הגדלת טקסט (עד 200%)">א+</button>
+          </div>
+          <span id="font-size-live" class="visually-hidden" aria-live="polite"></span>
+        </div>
+
+        <!-- Mobile Navbar Toggler -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarCollapse"
+          aria-controls="mainNavbarCollapse" aria-expanded="false" aria-label="פתח או סגור תפריט ניווט">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Clean Concise Navigation Links -->
+        <div class="collapse navbar-collapse" id="mainNavbarCollapse">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2 align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#intro-section" aria-current="page">פתיחה</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#pillars-section">מרכיבי המענה</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#comparison-section">דוגמאות</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#analyzer-section">ניתוח שיחה</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#simulator-section">סימולטור</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#assessment-section">מבדק</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+
+    <!-- Hero / Introductory Section (Clean & Spacious) -->
+    <section id="intro-section" class="hero-section py-5" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-12 col-lg-6">
+            <h1 id="hero-heading" class="display-5 fw-extrabold mb-3">
+              שלום <span id="learner-name">לומד/ת</span>, היום נשיב ללקוח מתוסכל
+            </h1>
+
+            <p class="lead mb-4">
+              כשלקוח עולה לשיחה מתוסכל, משפט הפתיחה שלנו קובע את כיוון השיחה. ב-3 צעדים פשוטים נוריד את מפלס התסכול
+              ונקדם פתרון – <strong>בלי להאשים ובלי להבטיח דבר שטרם אושר</strong>.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#pillars-section" class="btn btn-cellcom-primary btn-lg px-4">
+                ל-3 מרכיבי המענה <span aria-hidden="true">←</span>
+              </a>
+              <a href="#simulator-section" class="btn btn-outline-cellcom btn-lg px-4">
+                לסימולטור השיחה
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Visual Illustration -->
+          <div class="col-12 col-lg-6">
+            <div class="hero-visual-frame p-2 rounded-4 bg-white border text-center overflow-hidden">
+              <img src="assets/hero-illustration.jpg"
+                alt="איור של נציג שירות המיישם את שלושת שלבי המענה ללקוח מתוסכל: הכרה בקושי, התייחסות לעובדות וצעד המשך ברור"
+                class="img-fluid rounded-4 hero-illustration-img" width="520" height="380">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEGMENT 1: The 3 Core Components (Clean Visual Cards) -->
+    <section id="pillars-section" class="section-spacious bg-white border-top border-bottom" aria-labelledby="pillars-heading">
+      <div class="container">
+        <div class="section-header text-center mx-auto mb-5">
+          <h2 id="pillars-heading" class="h2 fw-extrabold mb-2">
+            שלושת מרכיבי המענה ללקוח מתוסכל
+          </h2>
+          <p class="text-muted mb-0">
+            כל תגובה ראשונית מוצלחת משלבת שלושה מרכיבים קצרים:
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Pillar 1: Acknowledging the Difficulty -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="pillar-card h-100 p-4 rounded-4 d-flex flex-column" aria-labelledby="pillar-1-title">
+              <div class="mb-3 text-center overflow-hidden rounded-3">
+                <img src="assets/scenario-billing.jpg" alt="איור בדיקת חשבונית דיגיטלית"
+                  class="img-fluid pillar-img-thumb" width="320" height="200">
+              </div>
+              <span class="pillar-step-number mb-2" aria-hidden="true">01</span>
+              <h3 id="pillar-1-title" class="h5 fw-bold mb-2">
+                <button type="button" class="glossary-term-btn glossary-term-heading"
+                  data-glossary-term="acknowledge">הכרה בקושי</button> שהלקוח מתאר
+              </h3>
+              <p class="small text-body-secondary mb-3">
+                מאשרים במשפט קצר עם <button type="button" class="glossary-term-btn"
+                  data-glossary-term="empathy">אמפתיה</button> את תחושת התסכול של הלקוח – בלי להתגונן ובלי <button
+                  type="button" class="glossary-term-btn" data-glossary-term="blaming">תגובה מאשימה</button>.
+              </p>
+              <div class="pillar-example-box mt-auto p-3 rounded-3">
+                <div class="small mb-2"><strong>דניאל:</strong> <em>"החשבון קפץ ב-35 ש"ח בלי שום הסבר!"</em></div>
+                <div class="small mb-0 pillar-good-quote"><strong>נציג:</strong> "מבין לגמרי כמה מתסכל לראות קפיצה
+                  בחשבון. נעשה בזה סדר יחד."</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Pillar 2: Matter-of-fact Reference to Facts -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="pillar-card h-100 p-4 rounded-4 d-flex flex-column" aria-labelledby="pillar-2-title">
+              <div class="mb-3 text-center overflow-hidden rounded-3">
+                <img src="assets/scenario-data.jpg" alt="איור חבילת גלישה בסלולר" class="img-fluid pillar-img-thumb"
+                  width="320" height="200">
+              </div>
+              <span class="pillar-step-number mb-2" aria-hidden="true">02</span>
+              <h3 id="pillar-2-title" class="h5 fw-bold mb-2">
+                התייחסות עניינית ל<button type="button" class="glossary-term-btn glossary-term-heading"
+                  data-glossary-term="facts">עובדות הפנייה</button>
+              </h3>
+              <p class="small text-body-secondary mb-3">
+                משקפים את הפרטים הקונקרטיים שהלקוח ציין (סכום, מועד או מכשיר) כדי שירגיש שהקשיבו לו.
+              </p>
+              <div class="pillar-example-box mt-auto p-3 rounded-3">
+                <div class="small mb-2"><strong>עומר (שליח):</strong> <em>"נגמרה לי הגלישה באמצע משמרת ואני תקוע בלי
+                    Waze!"</em></div>
+                <div class="small mb-0 pillar-good-quote"><strong>נציג:</strong> "ציינת שניצלת את כל נפח הגלישה בקו
+                  ואתה באמצע יום עבודה עם ניווט..."</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Pillar 3: Clear Actionable Next Step -->
+          <div class="col-12 col-md-12 col-lg-4">
+            <article class="pillar-card h-100 p-4 rounded-4 d-flex flex-column" aria-labelledby="pillar-3-title">
+              <div class="mb-3 text-center overflow-hidden rounded-3">
+                <img src="assets/scenario-wifi.jpg" alt="איור בדיקת נתב וסיב אופטי ביתי"
+                  class="img-fluid pillar-img-thumb" width="320" height="200">
+              </div>
+              <span class="pillar-step-number mb-2" aria-hidden="true">03</span>
+              <h3 id="pillar-3-title" class="h5 fw-bold mb-2">
+                <button type="button" class="glossary-term-btn glossary-term-heading" data-glossary-term="next_step">צעד
+                  המשך</button> ברור (בלי הבטחת שווא)
+              </h3>
+              <p class="small text-body-secondary mb-3">
+                מגדירים מה בודקים או מבצעים <strong>עכשיו בשיחה</strong> – בלי <button type="button"
+                  class="glossary-term-btn" data-glossary-term="false_promise">הבטחת שווא</button> לתוצאה שטרם אושרה.
+              </p>
+              <div class="pillar-example-box mt-auto p-3 rounded-3">
+                <div class="small mb-2"><strong>שירה:</strong> <em>"הסיב האופטי בסלון מתנתק לנו כל ערב ב-20:00!"</em>
+                </div>
+                <div class="small mb-0 pillar-good-quote"><strong>נציג:</strong> "אני בודק כעת במערכת את יומן הסנכרון
+                  של הנתב בסלון בשעות הערב כדי לאתר את מקור הנפילה."</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEGMENT 2: Interactive Flip Cards + Visual Comparison Matrix -->
+    <section id="comparison-section" class="section-spacious" aria-labelledby="comparison-heading">
+      <div class="container">
+        <div class="section-header text-center mx-auto mb-5">
+          <h2 id="comparison-heading" class="h2 fw-extrabold mb-2">
+            תגובה שמחריפה תסכול מול תגובה שמקדמת שיחה
+          </h2>
+          <p class="text-muted mb-0">
+            לחצו על כל כרטיסייה כדי להפוך אותה מהטעות הנפוצה אל הניסוח המומלץ:
+          </p>
+        </div>
+
+        <!-- Interactive Flip Cards (3 Fresh Distinct Service Scenarios!) -->
+        <div class="row g-4 mb-4" role="list" aria-label="כרטיסיות מתהפכות להשוואת תגובות נציג">
+          <!-- Flip Card 1: Roaming Abroad (Guy) -->
+          <div class="col-12 col-md-6 col-lg-4" role="listitem">
+            <div class="flip-card-container">
+              <button type="button" class="flip-card-trigger w-100 text-start p-0 border-0 bg-transparent"
+                aria-pressed="false" aria-label="כרטיסייה 1: תקלת חבילת חו״ל. לחץ להפיכה">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front p-4 rounded-4 shadow-sm d-flex flex-column justify-content-between">
+                    <div>
+                      <span class="badge bg-danger-subtle text-danger-emphasis mb-2">❌ טעות 1: האשמת הלקוח</span>
+                      <h3 class="h6 fw-bold mb-2">✈️ גיא: "נחתתי בלונדון והגלישה בחו"ל לא עובדת לי!"</h3>
+                      <div class="bad-quote-box p-3 rounded-3">
+                        "בטח לא הפעלת נדידת נתונים בהגדרות הטלפון כמו שכתוב ב-SMS ששלחנו לך לפני הטיסה."
+                      </div>
+                    </div>
+                    <div
+                      class="flip-hint small fw-bold text-cellcom-purple d-flex align-items-center justify-content-between pt-2 border-top">
+                      <span>איך עונים באמפתיה?</span>
+                      <span aria-hidden="true">↺ הפוך</span>
+                    </div>
+                  </div>
+                  <div class="flip-card-back p-4 rounded-4 shadow-sm d-flex flex-column justify-content-between">
+                    <div>
+                      <span class="badge bg-success-subtle text-success-emphasis mb-2">✅ הכרה בקושי + בדיקה</span>
+                      <h3 class="h6 fw-bold mb-2">מרגיעים ובודקים יחד את הקו:</h3>
+                      <div class="good-quote-box p-3 rounded-3">
+                        "מבין כמה מלחיץ לנחות בחו"ל בלי אינטרנט זמין. אני בודק כעת את רישום הקו שלך מול הרשת בבריטניה
+                        ונוודא יחד שהכול מוגדר."
+                      </div>
+                    </div>
+                    <div
+                      class="flip-hint small fw-bold text-success-emphasis d-flex align-items-center justify-content-between pt-2 border-top">
+                      <span>לחצו לחזרה</span>
+                      <span aria-hidden="true">↻ חזור</span>
+                    </div>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Flip Card 2: New Router Delivery (Avi) -->
+          <div class="col-12 col-md-6 col-lg-4" role="listitem">
+            <div class="flip-card-container">
+              <button type="button" class="flip-card-trigger w-100 text-start p-0 border-0 bg-transparent"
+                aria-pressed="false" aria-label="כרטיסייה 2: נתב חדש שלא מסתנכרן. לחץ להפיכה">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front p-4 rounded-4 shadow-sm d-flex flex-column justify-content-between">
+                    <div>
+                      <span class="badge bg-warning-subtle text-warning-emphasis mb-2">⚠️ טעות 2: זלזול בעובדות
+                        הפנייה</span>
+                      <h3 class="h6 fw-bold mb-2">📦 אבי: "חיברתי את הנתב החדש ומהבהבת נורית אדומה!"</h3>
+                      <div class="bad-quote-box p-3 rounded-3">
+                        "הנתבים שלנו יוצאים תקינים מהמחסן, כנראה חיברת את הכבלים לשקע הלא נכון בקיר."
+                      </div>
+                    </div>
+                    <div
+                      class="flip-hint small fw-bold text-cellcom-purple d-flex align-items-center justify-content-between pt-2 border-top">
+                      <span>איך מתייחסים לעובדות?</span>
+                      <span aria-hidden="true">↺ הפוך</span>
+                    </div>
+                  </div>
+                  <div class="flip-card-back p-4 rounded-4 shadow-sm d-flex flex-column justify-content-between">
+                    <div>
+                      <span class="badge bg-success-subtle text-success-emphasis mb-2">✅ התייחסות עניינית לעובדות</span>
+                      <h3 class="h6 fw-bold mb-2">מתייחסים לנורית החיווי ומקדמים:</h3>
+                      <div class="good-quote-box p-3 rounded-3">
+                        "מתסכל לחבר ציוד חדש ולראות שהוא לא עולה. נורית אדומה מעידה שטרם נוצר סנכרון – בוא נפעיל כעת
+                        צימוד מרחוק לנתב שחיברת."
+                      </div>
+                    </div>
+                    <div
+                      class="flip-hint small fw-bold text-success-emphasis d-flex align-items-center justify-content-between pt-2 border-top">
+                      <span>לחצו לחזרה</span>
+                      <span aria-hidden="true">↻ חזור</span>
+                    </div>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Flip Card 3: Cellcom TV Streaming (Yael) -->
+          <div class="col-12 col-md-12 col-lg-4" role="listitem">
+            <div class="flip-card-container">
+              <button type="button" class="flip-card-trigger w-100 text-start p-0 border-0 bg-transparent"
+                aria-pressed="false" aria-label="כרטיסייה 3: תקלה בשידור סלקום TV. לחץ להפיכה">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front p-4 rounded-4 shadow-sm d-flex flex-column justify-content-between">
+                    <div>
+                      <span class="badge bg-danger-subtle text-danger-emphasis mb-2">❌ טעות 3: הבטחת שווא</span>
+                      <h3 class="h6 fw-bold mb-2">📺 יעל: "שידור המשחק בסלקום TV נתקע עם שגיאת טעינה!"</h3>
+                      <div class="bad-quote-box p-3 rounded-3">
+                        "אל תדאגי, אני מבטיח לזכות אותך על כל החודש של הטלוויזיה ולשלוח לך מחר סטרימר חדש במתנה!"
+                      </div>
+                    </div>
+                    <div
+                      class="flip-hint small fw-bold text-cellcom-purple d-flex align-items-center justify-content-between pt-2 border-top">
+                      <span>איך מנסחים צעד אמין?</span>
+                      <span aria-hidden="true">↺ הפוך</span>
+                    </div>
+                  </div>
+                  <div class="flip-card-back p-4 rounded-4 shadow-sm d-flex flex-column justify-content-between">
+                    <div>
+                      <span class="badge bg-success-subtle text-success-emphasis mb-2">✅ צעד המשך ברור שבסמכותנו</span>
+                      <h3 class="h6 fw-bold mb-2">מתחייבים לפעולה שפותרת כעת:</h3>
+                      <div class="good-quote-box p-3 rounded-3">
+                        "מבין כמה מבאס ששידור חי נתקע באמצע משחק. אני מרענן כעת מרחוק את הגדרות האפליקציה בממיר שלך כדי
+                        שנחזיר את השידור מיד."
+                      </div>
+                    </div>
+                    <div
+                      class="flip-hint small fw-bold text-success-emphasis d-flex align-items-center justify-content-between pt-2 border-top">
+                      <span>לחצו לחזרה</span>
+                      <span aria-hidden="true">↻ חזור</span>
+                    </div>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ultra-Concise Visual Summary Table -->
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle mb-0 comparison-table small text-center">
+              <caption class="visually-hidden">סיכום ההבדלים בין תגובה שמעלה תסכול לתגובה שמקדמת שיחה</caption>
+              <thead class="table-light">
+                <tr>
+                  <th scope="col" class="w-25">מרכיב</th>
+                  <th scope="col" class="text-danger-emphasis bg-danger-subtle">❌ מעלה תסכול</th>
+                  <th scope="col" class="text-success-emphasis bg-success-subtle">✅ מוריד תסכול ומקדם</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="fw-bold">🤝 יחס לרגש</th>
+                  <td><button type="button" class="glossary-term-btn" data-glossary-term="blaming">תגובה מאשימה</button>
+                    או ביטול הכעס ("אין מה להתעצבן")</td>
+                  <td><button type="button" class="glossary-term-btn" data-glossary-term="acknowledge">הכרה
+                      בקושי</button> קצרה עם <button type="button" class="glossary-term-btn"
+                      data-glossary-term="empathy">אמפתיה</button> ("מבין כמה זה מתסכל")</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="fw-bold">📋 יחס לפרטים</th>
+                  <td>התעלמות מהפרטים או ניחוש שיפוטי</td>
+                  <td>שיקוף ענייני של <button type="button" class="glossary-term-btn" data-glossary-term="facts">עובדות
+                      הפנייה</button> שהלקוח מסר</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="fw-bold">🎯 צעד המשך</th>
+                  <td><button type="button" class="glossary-term-btn" data-glossary-term="false_promise">הבטחת
+                      שווא</button> שאינה בידי הנציג ("זיכוי מלא מראש")</td>
+                  <td><button type="button" class="glossary-term-btn" data-glossary-term="next_step">צעד המשך</button>
+                    ברור שמבצעים יחד עכשיו במערכת</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEGMENT 3: Recorded Call Analysis -->
+    <section id="analyzer-section" class="section-spacious bg-white border-top border-bottom" aria-labelledby="analyzer-heading">
+      <div class="container">
+        <div class="section-header text-center mx-auto mb-5">
+          <h2 id="analyzer-heading" class="h2 fw-extrabold mb-2">
+            ניתוח שיחה מוקלטת
+          </h2>
+          <p class="text-muted mb-0">
+            האזינו לשיחה או לחצו על הכפתורים כדי להדגיש את מרכיבי המענה בתוך התמליל:
+          </p>
+        </div>
+
+        <div class="transcript-box p-4 rounded-4 mx-auto">
+          <!-- Controls Header -->
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pb-3 mb-4 border-bottom">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <button type="button" id="simulate-audio-btn"
+                class="btn btn-cellcom-primary d-flex align-items-center gap-2" aria-pressed="false">
+                <span id="audio-btn-icon" aria-hidden="true">▶</span>
+                <span id="audio-btn-text">השמע שיחה מלאה</span>
+              </button>
+              <div id="audio-status-live" class="small text-muted" aria-live="polite">מוכן להשמעה (או לחצו 🔊 בכל
+                שורה)</div>
+            </div>
+
+            <!-- Highlight Filter Buttons -->
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="סימון מרכיבי המענה בשיחה">
+              <button type="button" class="btn btn-sm btn-outline-secondary transcript-filter-btn active"
+                data-highlight="all" aria-pressed="true">
+                הצג הכול
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-purple transcript-filter-btn" data-highlight="listen"
+                aria-pressed="false">
+                1. הקושי והעובדות
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-info transcript-filter-btn" data-highlight="question"
+                aria-pressed="false">
+                2. פתיחה מכבדת ובירור
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-success transcript-filter-btn"
+                data-highlight="summary" aria-pressed="false">
+                3. שיקוף וצעד המשך
+              </button>
+            </div>
+          </div>
+
+          <!-- Conversation Timeline -->
+          <ol class="call-timeline list-unstyled mb-0">
+            <li class="timeline-item mb-3" id="transcript-line-1">
+              <div class="d-flex align-items-start gap-3">
+                <span class="speaker-avatar customer-avatar-neutral" aria-hidden="true">מיכל</span>
+                <div class="timeline-bubble p-3 rounded-4 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-bold small">מיכל • לקוחה</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 play-single-turn-btn"
+                      data-turn-index="0">🔊 השמע</button>
+                  </div>
+                  <p class="mb-0 small">
+                    "היי, רציתי להתייעץ לגבי החבילה שלי בסלולר. <mark class="transcript-segment seg-listen"
+                      data-segment="listen">כל חודש חבילת הגלישה נגמרת לי מהר מדי באמצע החודש, ואני לא יודעת אם שווה לי
+                      לשדרג ולאיזו חבילה כדאי. <span class="seg-tag">[1. הקושי שהלקוחה מתארת]</span></mark>"
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="timeline-item mb-3" id="transcript-line-2">
+              <div class="d-flex align-items-start gap-3">
+                <span class="speaker-avatar rep-avatar" aria-hidden="true">נציג</span>
+                <div class="timeline-bubble rep-bubble p-3 rounded-4 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-bold small text-cellcom-purple">אלון • נציג סלקום</span>
+                    <button type="button" class="btn btn-sm btn-outline-purple py-0 px-2 play-single-turn-btn"
+                      data-turn-index="1">🔊 השמע</button>
+                  </div>
+                  <p class="mb-0 small">
+                    "היי מיכל, בשמחה נבדוק יחד מה הכי משתלם עבורך. <mark class="transcript-segment seg-question"
+                      data-segment="question">אני רואה שכרגע את בחבילה של 80 ג'יגה – באיזה שלב של החודש את מקבלת הודעה
+                      שהחבילה מסתיימת, והאם יש שימוש מיוחד כמו שיתוף נקודה חמה למחשב? <span class="seg-tag">[2. יחס מכבד
+                        + בדיקת עובדות]</span></mark>"
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="timeline-item mb-3" id="transcript-line-3">
+              <div class="d-flex align-items-start gap-3">
+                <span class="speaker-avatar customer-avatar-neutral" aria-hidden="true">מיכל</span>
+                <div class="timeline-bubble p-3 rounded-4 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-bold small">מיכל • לקוחה</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 play-single-turn-btn"
+                      data-turn-index="2">🔊 השמע</button>
+                  </div>
+                  <p class="mb-0 small">
+                    "כן! <mark class="transcript-segment seg-listen" data-segment="listen">התחלתי ללמוד באוניברסיטה
+                      פעמיים בשבוע ואני מחברת את הלפטופ לנקודה חמה מהטלפון, ואז כבר סביב ה-20 בחודש נגמרת לי החבילה.
+                      <span class="seg-tag">[1. עובדות הפנייה]</span></mark>"
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="timeline-item" id="transcript-line-4">
+              <div class="d-flex align-items-start gap-3">
+                <span class="speaker-avatar rep-avatar" aria-hidden="true">נציג</span>
+                <div class="timeline-bubble rep-bubble p-3 rounded-4 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-bold small text-cellcom-purple">אלון • נציג סלקום</span>
+                    <button type="button" class="btn btn-sm btn-outline-purple py-0 px-2 play-single-turn-btn"
+                      data-turn-index="3">🔊 השמע</button>
+                  </div>
+                  <p class="mb-0 small">
+                    "<mark class="transcript-segment seg-summary" data-segment="summary">עכשיו התמונה ברורה לגמרי: בגלל
+                      החיבור של הלפטופ לנקודה חמה בלימודים פעמיים בשבוע, נפח ה-80 ג'יגה מסתיים לך עשרה ימים לפני סוף
+                      החודש, ואת מחפשת שדרוג מתאים שיכסה את הגלישה בלימודים בלי לקפוץ למחיר מיותר – הבנתי נכון? <span
+                        class="seg-tag">[3. שיקוף עובדות וצעד המשך ברור]</span></mark>"
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SIMULATOR: Frustration Level Meter + Service Chat Console -->
+    <section id="simulator-section" class="section-spacious simulator-bg" aria-labelledby="simulator-heading">
+      <div class="container">
+        <div class="section-header text-center mx-auto mb-5">
+          <h2 id="simulator-heading" class="h2 fw-extrabold mb-2">
+            סימולטור "מד התסכול"
+          </h2>
+          <p class="text-muted mb-4">
+            בחרו בכל שלב את תגובת הנציג המתאימה והורידו את מפלס התסכול של הלקוח מ-<strong>95%</strong> ל-<strong>10%</strong>:
+          </p>
+
+          <!-- Case Selector Tabs (2 Distinct Simulator Cases) -->
+          <div class="d-inline-flex flex-wrap justify-content-center gap-2 p-2 bg-white rounded-pill border"
+            role="tablist" aria-label="בחירת תרחיש שיחה בסימולטור">
+            <button type="button" id="case-tab-billing"
+              class="btn btn-sm rounded-pill px-4 py-2 fw-bold case-tab-btn active" role="tab" aria-selected="true"
+              data-case-id="billing_inquiry">
+              תיק 1: ליאור (חיוב על שירות תיקונים)
+            </button>
+            <button type="button" id="case-tab-data" class="btn btn-sm rounded-pill px-4 py-2 fw-bold case-tab-btn"
+              role="tab" aria-selected="false" data-case-id="data_package">
+              תיק 2: נועה (תקלה בהפעלת eSIM)
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-start simulator-layout-row">
+          <!-- Side Panel: Frustration Level Meter -->
+          <div class="col-12 col-lg-4 simulator-meter-col">
+            <div class="thermometer-panel p-3 p-lg-4 rounded-4 d-flex flex-column justify-content-between"
+              role="region" aria-labelledby="meter-panel-title">
+              <div>
+                <div class="d-flex justify-content-between align-items-center pb-2 pb-lg-3 mb-3 border-bottom">
+                  <h3 id="meter-panel-title" class="h6 fw-extrabold mb-0 text-cellcom-purple">מד מפלס התסכול</h3>
+                  <span id="simulator-turn-badge" class="badge bg-cellcom-purple px-3 py-1">שלב 1 מתוך 3</span>
+                </div>
+
+                <!-- Radial Gauge + Expressive Character (Accessible Progressbar) -->
+                <div id="character-stage"
+                  class="diagnostic-hero-card p-3 rounded-4 mb-3 d-flex align-items-center gap-3 state-foggy"
+                  role="progressbar" aria-labelledby="meter-panel-title" aria-valuenow="95" aria-valuemin="0"
+                  aria-valuemax="100" aria-valuetext="מפלס התסכול 95 אחוזים">
+                  <div id="character-svg-wrapper" class="radial-gauge-wrapper flex-shrink-0" aria-hidden="true"></div>
+                  <div class="text-start flex-grow-1">
+                    <div id="character-mood-title" class="fw-extrabold mb-1 small">תסכול גבוה (95%)</div>
+                    <p id="character-mood-desc" class="small mb-0 lh-sm">
+                      הכירו בקושי בלי להתגונן!
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 3-Step Visual Stepper (Hidden on Mobile so chat sits right below the gauge) -->
+                <div class="diagnostic-stepper mb-3 d-none d-lg-block" aria-label="שלבי המענה">
+                  <div class="d-grid gap-2">
+                    <div id="diag-step-1"
+                      class="diag-step-item active-step p-2 px-3 rounded-3 d-flex align-items-center justify-content-between">
+                      <button type="button" class="glossary-term-btn small fw-semibold text-start"
+                        data-glossary-term="acknowledge">1. הכרה בקושי</button>
+                      <span class="diag-step-badge badge rounded-pill">בביצוע</span>
+                    </div>
+                    <div id="diag-step-2"
+                      class="diag-step-item pending-step p-2 px-3 rounded-3 d-flex align-items-center justify-content-between">
+                      <button type="button" class="glossary-term-btn small fw-semibold text-start"
+                        data-glossary-term="facts">2. עובדות הפנייה</button>
+                      <span class="diag-step-badge badge rounded-pill">ממתין</span>
+                    </div>
+                    <div id="diag-step-3"
+                      class="diag-step-item pending-step p-2 px-3 rounded-3 d-flex align-items-center justify-content-between">
+                      <button type="button" class="glossary-term-btn small fw-semibold text-start"
+                        data-glossary-term="next_step">3. צעד המשך ברור</button>
+                      <span class="diag-step-badge badge rounded-pill">ממתין</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="simulator-sr-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+              </div>
+
+              <!-- Compact CRM Status Tags (Hidden on Mobile to prevent excessive scrolling) -->
+              <div class="crm-notepad p-3 rounded-4 bg-white border mt-1 d-none d-lg-block">
+                <div class="d-flex align-items-center justify-content-between mb-2 pb-2 border-bottom">
+                  <span class="small fw-bold text-cellcom-purple">🗂️ סטטוס תיק CRM:</span>
+                  <span id="crm-ticket-status" class="badge bg-danger-subtle text-danger-emphasis small">😤
+                    מתוסכל</span>
+                </div>
+                <ul id="crm-clues-list" class="list-unstyled mb-0 small d-grid gap-1"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Panel: Live Service Chat Window -->
+          <div class="col-12 col-lg-8 simulator-chat-col">
+            <div class="chat-console-card rounded-4 shadow-sm bg-white border d-flex flex-column overflow-hidden">
+              <div
+                class="chat-header bg-cellcom text-white px-4 py-3 d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                  <div id="chat-customer-avatar" class="chat-avatar-circle" aria-hidden="true">לכ</div>
+                  <div>
+                    <h3 id="chat-customer-name" class="h6 fw-bold mb-0">ליאור כהן • לקוח סלקום</h3>
+                    <div id="chat-customer-sub" class="small text-white-50">מנוי סלולר • חיוב שירות תיקונים (29 ש"ח)
+                    </div>
+                  </div>
+                </div>
+                <button type="button" id="sim-restart-top-btn" class="btn btn-sm btn-outline-light">
+                  🔁 איפוס
+                </button>
+              </div>
+
+              <div id="chat-messages-feed" class="chat-messages-feed p-3 p-md-4 flex-grow-1" role="log"
+                aria-live="polite" aria-label="היסטוריית הודעות"></div>
+
+              <div id="sim-feedback-box" class="sim-feedback-box mx-3 mb-2 p-3 rounded-3 d-none" role="region"
+                aria-live="polite">
+                <div class="d-flex align-items-start gap-2">
+                  <span id="sim-feedback-icon" class="fs-5" aria-hidden="true">💡</span>
+                  <div class="flex-grow-1">
+                    <h4 id="sim-feedback-title" class="h6 fw-bold mb-1">משוב</h4>
+                    <p id="sim-feedback-text" class="small mb-2"></p>
+                    <div class="d-flex flex-wrap gap-2 justify-content-end">
+                      <button type="button" id="sim-retry-btn" class="btn btn-sm btn-outline-secondary">
+                        🔄 נסו תגובה אחרת
+                      </button>
+                      <button type="button" id="sim-next-btn" class="btn btn-sm btn-cellcom-primary d-none">
+                        לשלב הבא <span aria-hidden="true">←</span>
+                      </button>
+                      <button type="button" id="sim-switch-case-btn" class="btn btn-sm btn-outline-cellcom d-none">
+                        ⏭️ לתיק השני
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="chat-composer-area" class="chat-composer-area p-3 bg-light border-top">
+                <fieldset>
+                  <legend id="sim-turn-heading" class="small fw-bold text-cellcom-purple mb-2">
+                    בחרו את תגובת הנציג:
+                  </legend>
+                  <div id="sim-options-container" class="d-grid gap-2"></div>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY ASSESSMENT FORM -->
+    <section id="assessment-section" class="section-spacious bg-white border-top" aria-labelledby="assessment-heading">
+      <div class="container">
+        <div class="section-header text-center mx-auto mb-5">
+          <h2 id="assessment-heading" class="h2 fw-extrabold mb-2">
+            בוחנים את המענה ללקוח מתוסכל
+          </h2>
+          <p class="text-muted mb-0">
+            מלאו את השאלות הקצרות ולחצו על <strong>"הגשה"</strong>.
+          </p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10">
+            <form id="assessment-form" class="assessment-card p-4 p-md-5 rounded-4" novalidate
+              aria-describedby="form-instructions">
+              <div id="form-instructions" class="small text-muted mb-4 pb-3 border-bottom">
+                <span><span class="text-danger fw-bold">*</span> כל השדות הם שדות חובה</span>
+              </div>
+
+              <!-- Global Summary Alert Area -->
+              <div id="assessment-global-summary" class="d-none mb-4 p-4 rounded-4" role="alert" aria-live="assertive"
+                tabindex="-1"></div>
+
+              <!-- FIELD 1: Representative Identification (<input type="text"> max 25 chars) -->
+              <div class="question-block p-4 rounded-4 mb-4" id="block-rep-name">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <label for="rep-name-input" class="form-label fw-bold h5 mb-0">
+                    שם הנציג/ה המתרגל/ת <span class="text-danger" aria-hidden="true">*</span>
+                  </label>
+                  <div class="d-flex align-items-center gap-2">
+                    <span id="rep-name-help" class="badge bg-light text-secondary border">2 עד 25 אותיות • ללא
+                      ספרות</span>
+                    <span id="rep-name-char-badge" class="badge bg-purple-subtle text-purple-emphasis">0 / 25
+                      תווים</span>
+                  </div>
+                </div>
+                <div class="row mt-2">
+                  <div class="col-12 col-md-6">
+                    <input type="text" id="rep-name-input" name="repName" class="form-control form-control-lg"
+                      placeholder="לדוגמה: נועה כהן" maxlength="25" required autocomplete="name"
+                      aria-describedby="rep-name-help rep-name-feedback">
+                  </div>
+                </div>
+                <div id="rep-name-feedback" class="question-feedback mt-3 d-none" role="status" aria-live="polite">
+                </div>
+              </div>
+
+              <!-- QUESTION 1: Single-Choice Radio + Select Dropdown -->
+              <div class="question-block p-4 rounded-4 mb-4" id="block-q1">
+                <fieldset class="mb-4" aria-describedby="q1-scenario-box q1a-feedback">
+                  <legend class="fw-bold h5 mb-3">
+                    שאלה 1 (א'): תגובה אמפתית ומקדמת מול תגובה מאשימה <span class="text-danger"
+                      aria-hidden="true">*</span>
+                  </legend>
+
+                  <div id="q1-scenario-box" class="scenario-quote-box p-3 rounded-3 mb-3">
+                    <span class="fw-bold text-cellcom-purple small">📞 הלקוחה רונית:</span>
+                    <span class="small">"חזרתי מחופשה בחו"ל וממש מרגיז אותי לגלות חיוב של 49 ש"ח על חריגת גלישה למרות
+                      שקניתי חבילה מראש!"</span>
+                  </div>
+
+                  <p class="small text-muted mb-3">
+                    בחירה יחידה – בחרו תשובה אחת בלבד.
+                  </p>
+
+                  <div class="d-grid gap-2">
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input" type="radio" name="q1Radio" id="q1-opt-blaming"
+                        value="blaming_response" tabindex="-1" required>
+                      <label class="form-check-label w-100" for="q1-opt-blaming">
+                        "התנאים של חבילת חו"ל מופיעים ב-SMS שנשלח בנתב"ג, וחשוב לעקוב אחרי ניצול הנפח באפליקציה כדי לא
+                        לחרוג."
+                      </label>
+                    </div>
+
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input" type="radio" name="q1Radio" id="q1-opt-empathetic"
+                        value="empathetic_actionable" tabindex="-1">
+                      <label class="form-check-label w-100" for="q1-opt-empathetic">
+                        "אני מבין כמה מתסכל לגלות חיוב חריגה של 49 ש"ח אחרי שרכשת חבילה מראש. בואי נפתח יחד כעת את פירוט
+                        השימושים בחו"ל ונראה מתי נוצר החיוב."
+                      </label>
+                    </div>
+
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input" type="radio" name="q1Radio" id="q1-opt-false-promise"
+                        value="false_promise" tabindex="-1">
+                      <label class="form-check-label w-100" for="q1-opt-false-promise">
+                        "אני מבין לגמרי את התסכול מהחיוב, אל תדאגי – עוד לפני שאני בודק במערכת אני מזכה אותך על כל ה-49
+                        ש"ח בחשבונית הקרובה."
+                      </label>
+                    </div>
+
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input" type="radio" name="q1Radio" id="q1-opt-dismissive"
+                        value="dismissive_vague" tabindex="-1">
+                      <label class="form-check-label w-100" for="q1-opt-dismissive">
+                        "כדי שאוכל להיכנס למערכת ולבדוק את החשבון, תני לי בבקשה מספר תעודת זהות וארבע ספרות אחרונות של
+                        אמצעי התשלום."
+                      </label>
+                    </div>
+                  </div>
+                  <div id="q1a-feedback" class="question-feedback mt-3 d-none" role="status" aria-live="polite"></div>
+                </fieldset>
+
+                <!-- Question 1 Part B: Custom Styled Select Dropdown -->
+                <div class="pt-3 border-top" id="block-q1b">
+                  <label id="q1b-label" for="q1b-custom-trigger" class="form-label fw-bold h6 mb-2">
+                    שאלה 1 (ב'): נציג אומר ללקוח מתוסכל מניתוקים: <em>"אל תדאג, אני דואג שמחר בבוקר יגיע טכנאי ויחליף לך
+                      את כל התשתית ללא עלות"</em> (לפני שבדק את הקו). מה הבעיה המרכזית בניסוח זה? <span
+                      class="text-danger" aria-hidden="true">*</span>
+                  </label>
+
+                  <!-- Custom Interactive Dropdown Wrapper synced with hidden native <select> -->
+                  <div class="custom-select-wrapper" id="q1b-custom-select-wrapper">
+                    <select id="q1b-select" name="q1bSelect" class="form-select visually-hidden-select" tabindex="-1"
+                      aria-hidden="true" required>
+                      <option value="" selected>בחרו את ההסבר המדויק מהרשימה...</option>
+                      <option value="broken_trust_escalation">הבטחת פעולה שאינה בסמכות הנציג וללא בדיקה מוקדמת תיצור
+                        ציפיית שווא ותחריף את התסכול אם יידרש פתרון אחר</option>
+                      <option value="prefer_monetary_credit">לקוח מתוסכל מתקלה טכנית מצפה תמיד לקבל קודם כול פיצוי כספי
+                        בחשבונית ולא תיאום של טכנאי</option>
+                      <option value="no_action_on_first_sentence">במשפט הפתיחה מול לקוח מתוסכל יש להתמקד רק בשיקוף הרגש
+                        ואסור להציע שום צעד המשך מעשי</option>
+                    </select>
+
+                    <button type="button" id="q1b-custom-trigger"
+                      class="custom-select-trigger w-100 d-flex align-items-center justify-content-between p-3 rounded-3"
+                      aria-haspopup="listbox" aria-expanded="false" aria-labelledby="q1b-label q1b-custom-trigger-text">
+                      <span class="d-flex align-items-center gap-2 text-start">
+                        <span class="custom-select-icon" aria-hidden="true">▾</span>
+                        <span id="q1b-custom-trigger-text" class="custom-select-placeholder">בחרו את ההסבר המדויק
+                          מהרשימה...</span>
+                      </span>
+                      <span class="badge bg-purple-subtle text-purple-emphasis small">בחר אפשרות</span>
+                    </button>
+
+                    <ul id="q1b-custom-menu" class="custom-select-menu list-unstyled mb-0 p-2 rounded-4 shadow d-none"
+                      role="listbox" aria-labelledby="q1b-label">
+                      <li class="custom-select-option p-3 rounded-3 mb-1" role="option" tabindex="0"
+                        aria-selected="false" data-value="broken_trust_escalation">
+                        הבטחת פעולה שאינה בסמכות הנציג וללא בדיקה מוקדמת תיצור ציפיית שווא ותחריף את התסכול אם יידרש
+                        פתרון אחר
+                      </li>
+                      <li class="custom-select-option p-3 rounded-3 mb-1" role="option" tabindex="0"
+                        aria-selected="false" data-value="prefer_monetary_credit">
+                        לקוח מתוסכל מתקלה טכנית מצפה תמיד לקבל קודם כול פיצוי כספי בחשבונית ולא תיאום של טכנאי
+                      </li>
+                      <li class="custom-select-option p-3 rounded-3" role="option" tabindex="0" aria-selected="false"
+                        data-value="no_action_on_first_sentence">
+                        במשפט הפתיחה מול לקוח מתוסכל יש להתמקד רק בשיקוף הרגש ואסור להציע שום צעד המשך מעשי
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div id="q1b-feedback" class="question-feedback mt-3 d-none" role="status" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <!-- QUESTION 2: Multiple-Choice Checkboxes (Full Tab Navigation on Every Card) -->
+              <div class="question-block p-4 rounded-4 mb-4" id="block-q2">
+                <fieldset aria-describedby="q2-scenario-box q2-instructions q2-feedback">
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                    <legend class="fw-bold h5 mb-0 w-auto">
+                      שאלה 2: הרכבת מענה שלם ללקוח מתוסכל <span class="text-danger" aria-hidden="true">*</span>
+                    </legend>
+                    <span id="q2-counter-badge" class="badge bg-secondary px-3 py-2">נבחרו: 0 מתוך 3</span>
+                  </div>
+
+                  <div id="q2-scenario-box" class="scenario-quote-box p-3 rounded-3 mb-3">
+                    <span class="fw-bold text-cellcom-purple small">💬 הלקוח תומר:</span>
+                    <span class="small">"מאז עדכון הגרסה אתמול בערב, ממיר סלקום TV בסלון נתקע כל עשר דקות והילדים לא
+                      מצליחים לראות כלום!"</span>
+                  </div>
+
+                  <p id="q2-instructions" class="small text-muted mb-3">
+                    בחירה מרובה – סמנו <strong>3 משפטים</strong> שמרכיבים יחד מענה תקין (ניתן לבטל סימון בלחיצה חוזרת).
+                  </p>
+
+                  <div class="d-grid gap-2">
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input q2-checkbox" type="checkbox" name="q2Check" id="q2-chk-1"
+                        value="valid_acknowledge_difficulty" tabindex="-1">
+                      <label class="form-check-label w-100" for="q2-chk-1">
+                        "אני מבין לגמרי כמה זה מתסכל כשהשידור בסלון נתקע כל כמה דקות והילדים לא יכולים לצפות בטלוויזיה."
+                      </label>
+                    </div>
+
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input q2-checkbox" type="checkbox" name="q2Check" id="q2-chk-2"
+                        value="invalid_blame_hotspot" tabindex="-1">
+                      <label class="form-check-label w-100" for="q2-chk-2">
+                        "אסור לכבות את הממיר בזמן עדכון גרסה אוטומטי, כנראה ניתקתם אותו מהחשמל באמצע העדכון אתמול."
+                      </label>
+                    </div>
+
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input q2-checkbox" type="checkbox" name="q2Check" id="q2-chk-3"
+                        value="valid_reference_facts" tabindex="-1">
+                      <label class="form-check-label w-100" for="q2-chk-3">
+                        "ציינת שהתקיעות בממיר שבסלון התחילו אתמול בערב מיד לאחר עדכון הגרסה."
+                      </label>
+                    </div>
+
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input q2-checkbox" type="checkbox" name="q2Check" id="q2-chk-4"
+                        value="invalid_false_promise" tabindex="-1">
+                      <label class="form-check-label w-100" for="q2-chk-4">
+                        "כפיצוי על עוגמת הנפש אני פותח לכם מעכשיו את כל חבילות הספורט והסרטים בחינם לכל השנה."
+                      </label>
+                    </div>
+
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input q2-checkbox" type="checkbox" name="q2Check" id="q2-chk-5"
+                        value="valid_clear_next_step" tabindex="-1">
+                      <label class="form-check-label w-100" for="q2-chk-5">
+                        "בוא נבצע כעת יחד ניקוי מטמון ואיפוס הגדרות מרחוק לממיר שבסלון כדי לייצב את הגרסה החדשה."
+                      </label>
+                    </div>
+
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input q2-checkbox" type="checkbox" name="q2Check" id="q2-chk-6"
+                        value="invalid_deflect_campus" tabindex="-1">
+                      <label class="form-check-label w-100" for="q2-chk-6">
+                        "בינתיים שהילדים יצפו בתכנים דרך הטלפון הסלולרי עד שיצא עדכון גרסה נוסף בחודש הבא."
+                      </label>
+                    </div>
+                  </div>
+                  <div id="q2-feedback" class="question-feedback mt-3 d-none" role="status" aria-live="polite"></div>
+                </fieldset>
+              </div>
+
+              <!-- QUESTION 3: Open-Ended Response (Max 250 Characters for LMS/Moodle Integration) -->
+              <div class="question-block p-4 rounded-4 mb-4" id="block-q3">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <label for="q3-summary-textarea" class="form-label fw-bold h5 mb-0">
+                    שאלה 3: נסחו במילים שלכם מענה ללקוח מתוסכל <span class="text-danger" aria-hidden="true">*</span>
+                  </label>
+                  <div class="d-flex align-items-center gap-2">
+                    <span id="q3-word-badge" class="badge bg-light text-secondary border">0 מילים (מינימום 5)</span>
+                    <span id="q3-char-badge" class="badge bg-purple-subtle text-purple-emphasis">0 / 250 תווים</span>
+                  </div>
+                </div>
+
+                <div id="q3-scenario-box" class="scenario-quote-box p-3 rounded-3 mb-3">
+                  <span class="fw-bold text-cellcom-purple small">🎧 הלקוח יוסי:</span>
+                  <span class="small"><em>"בסלון הכול עובד, אבל כבר ארבעה ימים שה-Wi-Fi במחשב הנייד בחדר העבודה מתנתק לי
+                      באמצע פגישות עבודה מהבית!"</em></span>
+                </div>
+
+                <!-- Interactive Real-Time Semantic Detector Widgets -->
+                <div class="mb-2">
+                  <span id="q3-help" class="small text-muted d-block mb-2">
+                    כתבו מענה קצר (לפחות 5 מילים ו<strong>עד 250 תווים</strong> עבור מערכת ה-LMS). המנגנון יזהה בזמן אמת
+                    את 3 מרכיבי המענה:
+                  </span>
+                  <div class="d-flex flex-wrap gap-2 mb-2" aria-label="חיווי זיהוי מרכיבי המענה בזמן אמת">
+                    <span id="live-pill-empathy" class="live-anchor-pill px-3 py-1 rounded-pill small">
+                      ⚪ 1. הכרה בקושי (אמפתיה)
+                    </span>
+                    <span id="live-pill-facts" class="live-anchor-pill px-3 py-1 rounded-pill small">
+                      ⚪ 2. עובדות (מחשב / חדר עבודה / 4 ימים)
+                    </span>
+                    <span id="live-pill-action" class="live-anchor-pill px-3 py-1 rounded-pill small">
+                      ⚪ 3. צעד המשך ברור (בדיקה / ייצוב)
+                    </span>
+                  </div>
+                </div>
+
+                <textarea id="q3-summary-textarea" name="q3SummaryText" class="form-control form-control-lg" rows="3"
+                  maxlength="250" placeholder="כתבו כאן את תגובת הפתיחה ליוסי (עד 250 תווים)..." required
+                  aria-describedby="q3-scenario-box q3-help q3-feedback"></textarea>
+
+                <div id="q3-feedback" class="question-feedback mt-3 d-none" role="status" aria-live="polite"></div>
+              </div>
+
+              <!-- QUESTION 4: Core Rule Question (Billing Dispute Before Verification & Credit Approval) -->
+              <div class="question-block p-4 rounded-4 mb-4" id="block-q4">
+                <fieldset aria-describedby="q4-scenario-box q4-feedback">
+                  <legend class="fw-bold h5 mb-3">
+                    שאלה 4: תגובה ראשונית ללקוחה שכועסת על חיוב בחשבונית <span class="text-danger"
+                      aria-hidden="true">*</span>
+                  </legend>
+
+                  <div id="q4-scenario-box" class="scenario-quote-box p-3 rounded-3 mb-3">
+                    <span class="fw-bold text-cellcom-purple small">📞 הלקוחה מאיה (טרם נבדקו פרטי הפנייה במערכת וטרם
+                      אושר זיכוי):</span>
+                    <span class="small">"חייבתם אותי החודש ב-79 ש"ח על חבילת תוכן שמעולם לא אישרתי! אני דורשת שתבטלו לי
+                      את החיוב ותזכו אותי עכשיו!"</span>
+                  </div>
+
+                  <p class="small text-muted mb-3">
+                    בחירה יחידה – בחרו את תגובת הנציג המתאימה ביותר לשלב זה של השיחה.
+                  </p>
+
+                  <div class="d-grid gap-2">
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input" type="radio" name="q4Radio" id="q4-opt-cancel-now"
+                        value="promise_cancel_before_check" tabindex="-1" required>
+                      <label class="form-check-label w-100" for="q4-opt-cancel-now">
+                        "אני מבין לגמרי כמה מתסכל לגלות חיוב של 79 ש"ח שלא ציפית לו. בואי נפתח עכשיו את פירוט החשבון,
+                        נוודא מאיפה הוא הגיע ואבטל לך אותו כבר בשיחה כדי שלא תשלמי עליו."
+                      </label>
+                    </div>
+
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input" type="radio" name="q4Radio" id="q4-opt-credit-next"
+                        value="promise_credit_before_check" tabindex="-1">
+                      <label class="form-check-label w-100" for="q4-opt-credit-next">
+                        "מבין לגמרי את התסכול מחיוב של 79 ש"ח על חבילת תוכן שלא זכור לך שאישרת. אני בודק עכשיו את המקור
+                        שלו במערכת, ובכל מקרה נדאג לזכות אותך בחשבונית הקרובה כדי שתיצאי מרוצה."
+                      </label>
+                    </div>
+
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input" type="radio" name="q4Radio" id="q4-opt-verify-no-promise"
+                        value="acknowledge_verify_no_promise" tabindex="-1">
+                      <label class="form-check-label w-100" for="q4-opt-verify-no-promise">
+                        "אני מבין לגמרי כמה מתסכל לראות בחשבון חיוב של 79 ש"ח על חבילת תוכן שלא זכור לך שאישרת. בואי
+                        נבדוק כעת יחד במערכת מתי וכיצד הופעל החיוב, ולאחר שנראה את הנתונים נבחן אילו אפשרויות טיפול
+                        עומדות לרשותנו."
+                      </label>
+                    </div>
+
+                    <div class="form-check custom-option-check p-3 rounded-3" tabindex="0">
+                      <input class="form-check-input" type="radio" name="q4Radio" id="q4-opt-deflect-email"
+                        value="speculate_deflect_email" tabindex="-1">
+                      <label class="form-check-label w-100" for="q4-opt-deflect-email">
+                        "מבין שזה לא נעים לראות חיוב של 79 ש"ח שלא הכרת. ייתכן שהחבילה הופעלה באחת האפליקציות או דרך
+                        הממיר – אשלח לך את פירוט החשבונית למייל כדי שתעברי עליו ותחזרי אלינו אם תרצי להגיש בקשת זיכוי."
+                      </label>
+                    </div>
+                  </div>
+                  <div id="q4-feedback" class="question-feedback mt-3 d-none" role="status" aria-live="polite"></div>
+                </fieldset>
+              </div>
+
+              <!-- Form Actions -->
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-3 border-top">
+                <button type="submit" id="submit-assessment-btn" class="btn btn-cellcom-primary btn-lg px-5">
+                  ✔ הגשה
+                </button>
+                <button type="button" id="reset-assessment-btn" class="btn btn-outline-secondary">
+                  איפוס טופס
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer py-4 text-white">
+    <div class="container">
+      <div class="row g-3 align-items-center justify-content-between">
+        <div class="col-12 col-md-8">
+          <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+            <span class="footer-logo-pill px-3 py-1 rounded-3 bg-white d-inline-flex align-items-center">
+              <img src="assets/cellcom-logo.png" alt="לוגו סלקום" width="85" height="30">
+            </span>
+            <span class="fw-bold small">יחידת למידה: "משיבים ללקוח מתוסכל" • קבוצה 9</span>
+          </div>
+          <p class="small text-white-50 mb-0">
+            יחידת למידה זו פותחה במסגרת פרויקט לימודי בקורס תכנות 3 (בהנחיית ד"ר דן כהן-וקס ואלומה אפל), ואינה נעשית בשיתוף, בחסות או מטעם חברת סלקום.
+          </p>
+        </div>
+
+        <div class="col-12 col-md-4 text-md-end">
+          <button type="button" class="btn btn-outline-light btn-sm px-3 py-2" data-bs-toggle="modal"
+            data-bs-target="#accessibilityModal">
+            ♿ הצהרת נגישות (WCAG 2.1 AA)
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Concept Glossary Drawer (Offcanvas - stays on page without losing progress) -->
+  <div class="offcanvas offcanvas-start glossary-offcanvas" tabindex="-1" id="glossaryOffcanvas"
+    aria-labelledby="glossaryOffcanvasLabel">
+    <div class="offcanvas-header bg-cellcom text-white">
+      <div>
+        <h2 class="offcanvas-title h5 fw-bold mb-0" id="glossaryOffcanvasLabel">📖 מילון מושגים קצר</h2>
+        <p class="small text-white-50 mb-0">הגדרה פשוטה + דוגמה מהמקרה הסגור ביחידה</p>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+        aria-label="סגור מילון מושגים"></button>
+    </div>
+    <div class="offcanvas-body p-3">
+      <div class="d-grid gap-2" id="glossary-cards-list">
+        <!-- Concept 1: Empathy -->
+        <article class="glossary-card p-3 rounded-4" id="glossary-card-empathy" data-glossary-card="empathy"
+          tabindex="-1">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <h3 class="h6 fw-extrabold text-cellcom-purple mb-0">1. אמפתיה</h3>
+            <span class="badge bg-purple-subtle text-purple-emphasis">גישה וטון</span>
+          </div>
+          <p class="small mb-2">
+            <strong>📌 הגדרה:</strong> הבנת התחושה והלחץ של הלקוח בטון רגוע ומכבד, בלי להתגונן.
+          </p>
+          <div class="glossary-example-box p-2 px-3 rounded-3 small">
+            <strong>💬 בתיק נועה (eSIM):</strong>
+            <em>"מבין כמה מלחיץ להישאר שעתיים בלי קו פעיל באמצע היום."</em>
+          </div>
+        </article>
+
+        <!-- Concept 2: Acknowledging the Difficulty -->
+        <article class="glossary-card p-3 rounded-4" id="glossary-card-acknowledge" data-glossary-card="acknowledge"
+          tabindex="-1">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <h3 class="h6 fw-extrabold text-cellcom-purple mb-0">2. הכרה בקושי</h3>
+            <span class="badge bg-purple-subtle text-purple-emphasis">שלב 1</span>
+          </div>
+          <p class="small mb-2">
+            <strong>📌 הגדרה:</strong> מתן תוקף לקושי של הלקוח כבר בפתיחה, לפני הבדיקה או ההסבר.
+          </p>
+          <div class="glossary-example-box p-2 px-3 rounded-3 small">
+            <strong>💬 בתיק ליאור (29 ש"ח):</strong>
+            <em>"מבין כמה מתסכל לראות חיוב של 29 ש"ח על שירות שלא זכור לך שביקשת."</em>
+          </div>
+        </article>
+
+        <!-- Concept 3: Case Facts -->
+        <article class="glossary-card p-3 rounded-4" id="glossary-card-facts" data-glossary-card="facts" tabindex="-1">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <h3 class="h6 fw-extrabold text-cellcom-purple mb-0">3. עובדות הפנייה</h3>
+            <span class="badge bg-info-subtle text-info-emphasis">שלב 2</span>
+          </div>
+          <p class="small mb-2">
+            <strong>📌 הגדרה:</strong> שיקוף פרטים בדוקים (סכום, קו, מועד) בענייניות ובלי ניחושים.
+          </p>
+          <div class="glossary-example-box p-2 px-3 rounded-3 small">
+            <strong>💬 בתיק ליאור (29 ש"ח):</strong>
+            <em>"השירות משויך לקו 715 של הבן שלך, והופעל לפני 4 חודשים ברכישת המכשיר."</em>
+          </div>
+        </article>
+
+        <!-- Concept 4: Blaming Response -->
+        <article class="glossary-card p-3 rounded-4" id="glossary-card-blaming" data-glossary-card="blaming"
+          tabindex="-1">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <h3 class="h6 fw-extrabold text-danger-emphasis mb-0">4. תגובה מאשימה</h3>
+            <span class="badge bg-danger-subtle text-danger-emphasis">להימנע ❌</span>
+          </div>
+          <p class="small mb-2">
+            <strong>📌 הגדרה:</strong> הטלת אחריות על הלקוח ("שכחת", "לחצת") שמעלה מיד תסכול.
+          </p>
+          <div class="glossary-example-box glossary-example-danger p-2 px-3 rounded-3 small">
+            <strong>💬 דוגמה שגויה (ליאור):</strong>
+            <em>"כנראה חתמת עליו במרכז השירות ופשוט שכחת."</em>
+          </div>
+        </article>
+
+        <!-- Concept 5: Clear Next Step -->
+        <article class="glossary-card p-3 rounded-4" id="glossary-card-next_step" data-glossary-card="next_step"
+          tabindex="-1">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <h3 class="h6 fw-extrabold text-success-emphasis mb-0">5. צעד המשך</h3>
+            <span class="badge bg-success-subtle text-success-emphasis">שלב 3</span>
+          </div>
+          <p class="small mb-2">
+            <strong>📌 הגדרה:</strong> פעולה ברורה שבסמכות הנציג לבצע כעת בשיחה כדי לקדם פתרון.
+          </p>
+          <div class="glossary-example-box glossary-example-success p-2 px-3 rounded-3 small">
+            <strong>💬 בתיק ליאור (29 ש"ח):</strong>
+            <em>"אני מסיר עכשיו את השירות מקו 715 ושולח SMS עם אישור הביטול."</em>
+          </div>
+        </article>
+
+        <!-- Concept 6: False Promise / Core Rule -->
+        <article class="glossary-card p-3 rounded-4" id="glossary-card-false_promise" data-glossary-card="false_promise"
+          tabindex="-1">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <h3 class="h6 fw-extrabold text-danger-emphasis mb-0">6. הבטחת שווא לפני בדיקה</h3>
+            <span class="badge bg-danger-subtle text-danger-emphasis">כלל ליבה</span>
+          </div>
+          <p class="small mb-2">
+            <strong>📌 הגדרה:</strong> התחייבות לתוצאה (כמו זיכוי או ביטול) לפני בדיקת הפרטים ואישור.
+          </p>
+          <div class="glossary-example-box glossary-example-danger p-2 px-3 rounded-3 small">
+            <strong>💬 דוגמה שגויה (ליאור):</strong>
+            <em>"עוד לפני שאני בודק אני מבטיח לזכות אותך על שנה אחורה!"</em>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- WCAG 2.1 AA Accessibility Statement Modal -->
+  <div class="modal fade" id="accessibilityModal" tabindex="-1" aria-labelledby="accessibilityModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-cellcom text-white">
+          <h2 class="modal-title h5 fw-bold" id="accessibilityModalLabel">♿ הצהרת נגישות – תקן WCAG 2.1 ברמת AA</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+            aria-label="סגור חלון הצהרת נגישות"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small">
+            יחידת הלמידה <strong>"משיבים ללקוח מתוסכל"</strong> פותחה בהתאם לתקן <strong>WCAG 2.1 AA</strong> וכוללת
+            ניווט מקלדת מלא, אפשרות הגדלת טקסט מדורגת עד <strong>200%</strong> והחזרה לגודל רגיל עם שמירת העדפה, מילון
+            מושגים נגיש שאינו מחייב עזיבת עמוד, הנגשת סימולטור מד התסכול לקוראי מסך (<code>aria-live</code>
+            ו-<code>role="progressbar"</code>), חלופות טקסטואליות לתמונות וניגודיות צבעים תקנית.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-cellcom-primary" data-bs-dismiss="modal">סגירה</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <!-- SCORM 1.2 API Wrapper (pipwerks) -->
+  <script src="SCORM_API_wrapper.js"></script>
+
+  <!-- Main Application JS -->
+  <script src="js/app.js"></script>
+</body>
+
+</html>

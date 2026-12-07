@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="cellcomFrustratedCustomerSCORM12" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="
+    http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+    http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <!-- Course Metadata -->
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+
+  <!-- Course Organization -->
+  <organizations default="org1">
+    <organization identifier="org1">
+      <title>סלקום אקדמיה - הכשרת נציגי שירות</title>
+      <item identifier="item1" identifierref="resource1" isvisible="true">
+        <title>משיבים ללקוח מתוסכל</title>
+      </item>
+    </organization>
+  </organizations>
+
+  <!-- Course Resources -->
+  <resources>
+    <resource identifier="resource1"
+              type="webcontent"
+              adlcp:scormType="sco"
+              href="index.html">
+      <file href="index.html"/>
+      <file href="SCORM_API_wrapper.js"/>
+      <file href="css/styles.css"/>
+      <file href="js/app.js"/>
+      <file href="assets/cellcom-logo.png"/>
+      <file href="assets/hero-illustration.jpg"/>
+      <file href="assets/scenario-billing.jpg"/>
+      <file href="assets/scenario-data.jpg"/>
+      <file href="assets/scenario-wifi.jpg"/>
+      <file href="assets/turn1.mp3"/>
+      <file href="assets/turn2.mp3"/>
+      <file href="assets/turn3.mp3"/>
+      <file href="assets/turn4.mp3"/>
+    </resource>
+  </resources>
+
+</manifest>
